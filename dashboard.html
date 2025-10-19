@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة المدرس - سجل الحضور</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table {
+      width: 90%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #004aad;
+      color: #fff;
+    }
+    select {
+      margin: 15px;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📋 لوحة المدرس - سجل الحضور</h2>
+
+  <div>
+    <label>اختر المادة:</label>
+    <select id="subjectFilter">
+      <option value="all">الكل</option>
+      <option value="Biology">Biology</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Physics">Physics</option>
+      <option value="Math">Math</option>
+    </select>
+
+    <label>النوع:</label>
+    <select id="typeFilter">
+      <option value="all">الكل</option>
+      <option value="Lecture">محاضرة</option>
+      <option value="Section">سكشن</option>
+    </select>
+
+    <button onclick="filterData()">تصفية</button>
+  </div>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr>
+        <th>الاسم</th>
+        <th>الرقم الجامعي</th>
+        <th>المادة</th>
+        <th>النوع</th>
+        <th>التاريخ</th>
+        <th>الوقت</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button onclick="clearAttendance()">🗑️ مسح السجل</button>
+
+  <script>
+    let attendanceList = JSON.parse(localStorage.getItem("attendanceList")) || [];
+    const tableBody = document.querySelector("#attendanceTable tbody");
+
+    // عرض كل البيانات
+    function displayData(list) {
+      tableBody.innerHTML = "";
+      if (list.length === 0) {
+        tableBody.innerHTML = "<tr><td colspan='6'>لا توجد بيانات حضور</td></tr>";
+        return;
+      }
+      list.forEach(student => {
+        const row = `<tr>
+          <td>${student.name}</td>
+          <td>${student.id}</td>
+          <td>${student.subject}</td>
+          <td>${student.type === "Lecture" ? "محاضرة" : "سكشن"}</td>
+          <td>${student.day}</td>
+          <td>${student.time}</td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    // تصفية حسب المادة أو النوع
+    function filterData() {
+      const subjectFilter = document.getElementById("subjectFilter").value;
+      const typeFilter = document.getElementById("typeFilter").value;
+
+      const filtered = attendanceList.filter(s =>
+        (subjectFilter === "all" || s.subject === subjectFilter) &&
+        (typeFilter === "all" || s.type === typeFilter)
+      );
+      displayData(filtered);
+    }
+
+    // مسح السجل
+    function clearAttendance() {
+      if (confirm("هل تريد مسح سجل الحضور بالكامل؟")) {
+        localStorage.removeItem("attendanceList");
+        attendanceList = [];
+        displayData([]);
+      }
+    }
+
+    // أول تحميل
+    displayData(attendanceList);
+  </script>
+
+</body>
+</html>

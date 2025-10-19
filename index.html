@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل حضور الطالب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>🎓 نظام تسجيل الحضور للمحاضرات والسكاشن</h2>
+
+  <div id="form">
+    <input type="text" id="name" placeholder="الاسم الكامل">
+    <input type="text" id="id" placeholder="الرقم الجامعي">
+
+    <select id="subject">
+      <option value="">اختر المادة</option>
+      <option value="Biology">Biology</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Physics">Physics</option>
+      <option value="Math">Math</option>
+    </select>
+
+    <select id="type">
+      <option value="">نوع الحصة</option>
+      <option value="Lecture">محاضرة</option>
+      <option value="Section">سكشن</option>
+    </select>
+
+    <button onclick="saveData()">تسجيل الحضور</button>
+  </div>
+
+  <div id="msg"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
